@@ -1,0 +1,379 @@
+/* ================================================
+   AYC404 现代化设计风格补充
+   这个文件提供额外的现代化设计元素和动画效果
+   ================================================ */
+
+/* 背景动画效果 */
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.8;
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -1000px 0;
+    }
+    100% {
+        background-position: 1000px 0;
+    }
+}
+
+/* 增强的元素样式 */
+.el-header,
+header {
+    animation: pulse 3s ease-in-out infinite;
+}
+
+.el-button,
+button {
+    position: relative;
+    overflow: hidden;
+}
+
+.el-button::before,
+button::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.el-button:active::before,
+button:active::before {
+    width: 300px;
+    height: 300px;
+}
+
+/* 输入框焦点效果增强 */
+.el-input__inner:focus,
+.el-textarea__inner:focus,
+textarea:focus {
+    position: relative;
+    z-index: 1;
+    animation: focusPulse 0.4s ease-out;
+}
+
+@keyframes focusPulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(147, 112, 219, 0.3);
+    }
+    50% {
+        box-shadow: 0 0 0 8px rgba(147, 112, 219, 0.15);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(147, 112, 219, 0);
+    }
+}
+
+/* 卡片悬停效果增强 */
+.el-form,
+.card,
+.image-gallery {
+    position: relative;
+    overflow: hidden;
+}
+
+.el-form::after,
+.card::after,
+.image-gallery::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        45deg,
+        transparent 30%,
+        rgba(255, 255, 255, 0.1) 50%,
+        transparent 70%
+    );
+    background-size: 200% 200%;
+    animation: shimmerAnimation 3s infinite;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.el-form:hover::after,
+.card:hover::after,
+.image-gallery:hover::after {
+    opacity: 1;
+}
+
+@keyframes shimmerAnimation {
+    0% {
+        background-position: -200% -200%;
+    }
+    100% {
+        background-position: 200% 200%;
+    }
+}
+
+/* 图片项目增强 */
+.image-item {
+    position: relative;
+    overflow: hidden;
+}
+
+.image-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transform: translateX(-100%);
+    transition: transform 0.6s ease;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.image-item:hover::before {
+    transform: translateX(100%);
+}
+
+/* 按钮增强效果 */
+.btn-primary::after,
+.btn-success::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.3), transparent 70%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.btn-primary:active::after,
+.btn-success:active::after {
+    animation: ripple 0.6s ease-out;
+}
+
+@keyframes ripple {
+    0% {
+        transform: scale(0);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+/* 输入框背景动画 */
+.el-textarea__inner,
+.el-input__inner,
+textarea {
+    background-size: 400% 400%;
+    animation: bgShift 8s ease infinite;
+}
+
+@keyframes bgShift {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+/* 文本区域增强 */
+textarea::selection {
+    background: linear-gradient(135deg, #9370db 0%, #b19cd9 100%);
+    color: white;
+}
+
+/* 通知动画增强 */
+.notification {
+    box-shadow: 0 10px 40px rgba(147, 112, 219, 0.25);
+    animation: notificationSlideIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes notificationSlideIn {
+    from {
+        transform: translateX(500px) scale(0.8);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0) scale(1);
+        opacity: 1;
+    }
+}
+
+/* 响应式增强 */
+@media (max-width: 768px) {
+    .el-form::after,
+    .card::after,
+    .image-gallery::after {
+        display: none;
+    }
+}
+
+/* 触摸设备优化 */
+@media (hover: none) and (pointer: coarse) {
+    .el-button,
+    button {
+        padding: 14px 28px;
+        font-size: 16px;
+    }
+
+    .image-item {
+        transform: scale(1) !important;
+    }
+
+    .image-item:active {
+        transform: scale(0.98) !important;
+    }
+}
+
+/* 高分辨率屏幕优化 */
+@media (min-width: 1440px) {
+    .el-form,
+    .card,
+    .image-gallery {
+        box-shadow: 0 10px 40px rgba(147, 112, 219, 0.12);
+    }
+}
+
+/* 打印样式 */
+@media print {
+    header,
+    .button-group,
+    .el-button,
+    button {
+        display: none;
+    }
+
+    .card,
+    .image-gallery {
+        box-shadow: none;
+        border: 1px solid #ddd;
+    }
+}
+
+/* 文本统计和信息提示 */
+.text-info {
+    font-size: 12px;
+    color: #9370db;
+    margin-top: 8px;
+    opacity: 0.8;
+}
+
+/* 加载态 */
+.loading {
+    position: relative;
+}
+
+.loading::after {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 2px solid rgba(147, 112, 219, 0.2);
+    border-top-color: #9370db;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+/* 禁用状态 */
+.el-button:disabled,
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* 链接增强 */
+a {
+    color: #9370db;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+a:hover {
+    color: #b19cd9;
+}
+
+a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #9370db 0%, transparent 100%);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.3s ease;
+}
+
+a:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+/* 对比度优化 */
+@media (prefers-contrast: more) {
+    .el-form,
+    .card,
+    .image-gallery {
+        border-width: 2px;
+    }
+
+    button {
+        font-weight: 700;
+    }
+}
+
+/* 运动减少偏好 */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

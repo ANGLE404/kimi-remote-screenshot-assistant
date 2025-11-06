@@ -1,0 +1,413 @@
+/* ================================================
+   淡紫色主题 & AYC404现代化设计
+   ================================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+    background: linear-gradient(135deg, #f5f0ff 0%, #ede5ff 100%);
+    color: #4a4a6a;
+}
+
+#app {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: linear-gradient(135deg, #f5f0ff 0%, #ede5ff 100%);
+    min-height: 100vh;
+}
+
+/* ================================================
+   容器与布局
+   ================================================ */
+
+.common-layout {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(135deg, #f5f0ff 0%, #ede5ff 100%);
+}
+
+/* Header 样式 */
+.el-header {
+    background: linear-gradient(135deg, #9370db 0%, #c8a3f7 100%) !important;
+    display: flex;
+    align-items: center;
+    padding: 0 40px !important;
+    box-shadow: 0 4px 20px rgba(147, 112, 219, 0.15);
+    position: relative;
+    overflow: hidden;
+}
+
+.el-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.el-header .el-text {
+    color: white !important;
+    font-size: 24px !important;
+    font-weight: 700 !important;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    z-index: 1;
+    position: relative;
+}
+
+.el-header .mx-1 {
+    flex: 1;
+}
+
+/* Main 内容区域 */
+.el-main {
+    background: linear-gradient(135deg, #f5f0ff 0%, #ede5ff 100%) !important;
+    padding: 40px 20px !important;
+    flex: 1;
+    overflow-y: auto;
+}
+
+/* ================================================
+   表单样式
+   ================================================ */
+
+.el-form {
+    background: white;
+    padding: 30px 25px;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(147, 112, 219, 0.08);
+    margin-bottom: 25px;
+    border: 1px solid rgba(147, 112, 219, 0.1);
+    transition: all 0.3s ease;
+}
+
+.el-form:hover {
+    box-shadow: 0 12px 40px rgba(147, 112, 219, 0.15);
+    border-color: rgba(147, 112, 219, 0.2);
+}
+
+.el-form-item {
+    margin-bottom: 20px !important;
+}
+
+.el-form-item__label {
+    color: #6b5b95 !important;
+    font-weight: 600 !important;
+}
+
+/* ================================================
+   输入框样式
+   ================================================ */
+
+.el-textarea__inner,
+.el-input__inner,
+.el-input textarea {
+    border: 2px solid #e8dff5 !important;
+    border-radius: 10px !important;
+    transition: all 0.3s ease !important;
+    background: linear-gradient(to bottom, #fafbff, #f5f0ff) !important;
+    color: #4a4a6a !important;
+}
+
+.el-textarea__inner:focus,
+.el-input__inner:focus,
+.el-input textarea:focus {
+    border-color: #c8a3f7 !important;
+    box-shadow: 0 0 0 3px rgba(147, 112, 219, 0.1) !important;
+    background: white !important;
+}
+
+.el-input__inner::placeholder,
+.el-textarea__inner::placeholder {
+    color: #c8a3f7 !important;
+}
+
+/* ================================================
+   按钮样式
+   ================================================ */
+
+.el-button {
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+    padding: 10px 24px !important;
+    transition: all 0.3s ease !important;
+    border: none !important;
+    font-size: 14px !important;
+    letter-spacing: 0.5px;
+}
+
+.el-button--primary {
+    background: linear-gradient(135deg, #9370db 0%, #b19cd9 100%) !important;
+    color: white !important;
+}
+
+.el-button--primary:hover {
+    background: linear-gradient(135deg, #8b5dd9 0%, #a89ed6 100%) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(147, 112, 219, 0.3);
+}
+
+.el-button--success {
+    background: linear-gradient(135deg, #7dd3fc 0%, #67e8f9 100%) !important;
+    color: white !important;
+}
+
+.el-button--success:hover {
+    background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(32, 201, 228, 0.3);
+}
+
+.el-button:not(.el-button--primary):not(.el-button--success) {
+    background: linear-gradient(135deg, #f5f0ff 0%, #ede5ff 100%) !important;
+    color: #9370db !important;
+    border: 2px solid #e8dff5 !important;
+}
+
+.el-button:not(.el-button--primary):not(.el-button--success):hover {
+    background: linear-gradient(135deg, #ede5ff 0%, #dfd2f9 100%) !important;
+    border-color: #c8a3f7 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(147, 112, 219, 0.15);
+}
+
+/* ================================================
+   行列样式
+   ================================================ */
+
+.el-row {
+    margin-bottom: 20px;
+}
+
+.el-col {
+    padding: 10px;
+}
+
+/* ================================================
+   图片展示区域
+   ================================================ */
+
+.demo-image__lazy {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 15px;
+    padding: 20px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(147, 112, 219, 0.08);
+    border: 1px solid rgba(147, 112, 219, 0.1);
+}
+
+.el-image {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid #e8dff5;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(147, 112, 219, 0.1);
+}
+
+.el-image:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 8px 24px rgba(147, 112, 219, 0.2);
+    border-color: #c8a3f7;
+}
+
+.el-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ================================================
+   响应式设计
+   ================================================ */
+
+@media (max-width: 768px) {
+    .el-header {
+        padding: 0 20px !important;
+        height: 70px !important;
+    }
+
+    .el-header .el-text {
+        font-size: 18px !important;
+    }
+
+    .el-main {
+        padding: 20px 15px !important;
+    }
+
+    .el-form {
+        padding: 20px 15px;
+        margin-bottom: 20px;
+    }
+
+    .el-button {
+        padding: 8px 16px !important;
+        font-size: 12px !important;
+    }
+
+    .demo-image__lazy {
+        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+        gap: 10px;
+        padding: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    html, body {
+        font-size: 14px;
+    }
+
+    .el-header {
+        padding: 0 15px !important;
+        height: 60px !important;
+    }
+
+    .el-header .el-text {
+        font-size: 16px !important;
+    }
+
+    .el-main {
+        padding: 15px 10px !important;
+    }
+
+    .el-form {
+        padding: 15px 12px;
+    }
+
+    .el-form-item {
+        margin-bottom: 15px !important;
+    }
+
+    .el-button {
+        padding: 6px 12px !important;
+        font-size: 11px !important;
+        width: 100% !important;
+        margin-bottom: 8px;
+    }
+
+    .el-row[style*="padding"] {
+        flex-direction: column;
+        padding: 10px !important;
+    }
+
+    .demo-image__lazy {
+        grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+        gap: 8px;
+        padding: 10px;
+    }
+}
+
+/* ================================================
+   滚动条美化
+   ================================================ */
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f5f0ff;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #9370db 0%, #c8a3f7 100%);
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #8b5dd9 0%, #b19cd9 100%);
+}
+
+/* ================================================
+   动画效果
+   ================================================ */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.el-form,
+.el-button,
+.el-image {
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* ================================================
+   Element Plus 组件覆盖
+   ================================================ */
+
+.el-container {
+    background: linear-gradient(135deg, #f5f0ff 0%, #ede5ff 100%);
+}
+
+.el-text {
+    color: #4a4a6a;
+}
+
+/* 验证提示 */
+.el-form-item__error {
+    color: #f472b6 !important;
+}
+
+/* AYC404 特殊效果 - 装饰元素 */
+.el-form::before,
+.el-form::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.05;
+}
+
+/* ================================================
+   深色模式支持
+   ================================================ */
+@media (prefers-color-scheme: dark) {
+    html, body {
+        background: linear-gradient(135deg, #2d1b4e 0%, #3d2860 100%);
+    }
+
+    #app {
+        background: linear-gradient(135deg, #2d1b4e 0%, #3d2860 100%);
+    }
+
+    .el-form {
+        background: #3d2860;
+        border-color: rgba(200, 163, 247, 0.2);
+    }
+
+    .el-textarea__inner,
+    .el-input__inner {
+        background: linear-gradient(to bottom, #4d3870, #3d2860) !important;
+        border-color: #6b4b8a !important;
+        color: #e8d5ff !important;
+    }
+
+    .el-textarea__inner:focus,
+    .el-input__inner:focus {
+        border-color: #c8a3f7 !important;
+    }
+}
